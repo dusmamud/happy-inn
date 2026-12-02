@@ -14,18 +14,33 @@
 		if (!el) return;
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		el.style.opacity = '0';
-		const stop = inView(
-			el,
-			() => {
-				animate(
-					el!,
-					{ opacity: [0, 1], y: [26, 0] },
-					{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }
-				);
-			},
-			{ amount: 0.2 }
-		);
-		return stop;
+		let revealed = false;
+		let fallback: number | undefined;
+		const reveal = () => {
+			if (revealed || !el) return;
+			revealed = true;
+			if (fallback) window.clearInterval(fallback);
+			animate(
+				el,
+				{ opacity: [0, 1], y: [26, 0] },
+				{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }
+			);
+		};
+		const stop = inView(el, reveal, { amount: 0.2 });
+		// Fallback: inView can miss an element (very fast scroll, observer
+		// quirks). Never leave content stuck at opacity: 0 — once an element
+		// has reached (or scrolled past) the near-viewport zone, reveal it
+		// even if the observer never fired.
+		fallback = window.setInterval(() => {
+			if (revealed || !el) return;
+			if (el.getBoundingClientRect().top < window.innerHeight * 1.5) {
+				reveal();
+			}
+		}, 300);
+		return () => {
+			stop();
+			if (fallback) window.clearInterval(fallback);
+		};
 	});
 </script>
 

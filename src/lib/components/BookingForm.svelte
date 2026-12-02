@@ -85,8 +85,8 @@
 		<a href="/rooms" class="mt-6 inline-block bg-gold-deep px-7 py-3.5 text-[12px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-ink">Browse More Rooms</a>
 	</div>
 {:else}
-	<form onsubmit={submit} novalidate class="grid gap-10 lg:grid-cols-[1fr_360px]">
-		<div class="space-y-6">
+	<form onsubmit={submit} novalidate class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
+		<div class="min-w-0 space-y-6">
 			<div>
 				<label for="bk-room" class="text-sm font-semibold text-ink">Room</label>
 				<select id="bk-room" bind:value={roomSlug} class="mt-1.5 w-full border border-linen bg-white px-4 py-3.5 text-ink focus:border-gold-deep focus:outline-none">
@@ -148,7 +148,7 @@
 			</div>
 		</div>
 
-		<aside class="h-fit bg-coal p-6 text-white lg:sticky lg:top-32" aria-label="Price summary">
+		<aside class="h-fit min-w-0 bg-coal p-6 text-white lg:sticky lg:top-32" aria-label="Price summary">
 			<h2 class="font-serif text-2xl font-medium">Your Stay</h2>
 			<dl class="mt-5 space-y-3 text-sm">
 				<div class="flex justify-between gap-4"><dt class="text-white/85">Room</dt><dd class="text-right font-medium">{room.name}</dd></div>
